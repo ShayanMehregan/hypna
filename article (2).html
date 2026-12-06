@@ -1,0 +1,895 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080F24">
+<title>HYPNA | مقاله</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#080F24;
+  --header:#080F24;
+  --paper:#101B35;
+  --surface:#101B35;
+  --surface2:#172442;
+  --ink:#F4F7FF;
+  --muted:#A0ADC5;
+  --line:#263552;
+  --accent:#4169E1;
+  --content:#DCE5F5;
+  --quote-bg:#172442;
+  --quote-text:#F4F7FF;
+  --electric:#4169E1;
+  --positive-bg:#102D29;
+  --positive-border:#35BFA0;
+  --positive-text:#D5F5EC;
+  --negative-bg:#35172F;
+  --negative-border:#C05A9B;
+  --negative-text:#F2D5E9;
+  --shadow:0 12px 35px rgba(0,0,0,.15);
+}
+
+body.light{
+  color-scheme:light;
+  --bg:#DDF4FF;
+  --header:#DDF4FF;
+  --paper:#F2FAFF;
+  --surface:#F2FAFF;
+  --surface2:#EAF6FC;
+  --ink:#172B43;
+  --muted:#647B91;
+  --line:#C5DFEC;
+  --accent:#3157C8;
+  --content:#344B63;
+  --quote-bg:#172b50;
+  --quote-text:#edf5ff;
+  --electric:#3157C8;
+  --positive-bg:#DDF3EA;
+  --positive-border:#26866B;
+  --positive-text:#174F40;
+  --negative-bg:#F8E5ED;
+  --negative-border:#B34F78;
+  --negative-text:#71314B;
+  --shadow:0 12px 35px rgba(30,65,90,.08);
+}
+
+body.galactic{
+  color-scheme:dark;
+  --bg:#160B2D;
+  --header:#160B2D;
+  --paper:#21113F;
+  --surface:#21113F;
+  --surface2:#301A52;
+  --ink:#F6EDFF;
+  --muted:#C1ACDF;
+  --line:#553477;
+  --accent:#A477F5;
+  --content:#E2D6F4;
+  --quote-bg:#392064;
+  --quote-text:#F0E5FF;
+  --electric:#A477F5;
+  --positive-bg:#18352F;
+  --positive-border:#55C5A3;
+  --positive-text:#D9F5EB;
+  --negative-bg:#421B3D;
+  --negative-border:#D47AB6;
+  --negative-text:#F8DDF0;
+  --shadow:0 12px 35px rgba(100,45,180,.28);
+}
+
+body.classic{
+  color-scheme:light;
+  --bg:#E8DDC8;
+  --header:#E8DDC8;
+  --paper:#F4EBDD;
+  --surface:#F4EBDD;
+  --surface2:#DDD0B9;
+  --ink:#29251F;
+  --muted:#756B5D;
+  --line:#C5B69D;
+  --accent:#76533A;
+  --content:#51483D;
+  --quote-bg:#29251F;
+  --quote-text:#F4EBDD;
+  --electric:#76533A;
+  --positive-bg:#E0EADF;
+  --positive-border:#637B58;
+  --positive-text:#344A2F;
+  --negative-bg:#EFE0D9;
+  --negative-border:#A66A55;
+  --negative-text:#684334;
+  --shadow:0 12px 35px rgba(65,48,30,.12);
+}
+
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:110px;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Vazirmatn",sans-serif;
+  line-height:2;
+  transition:background .25s,color .25s;
+}
+
+.wrap{
+  width:min(100% - 32px,800px);
+  margin:auto;
+}
+
+header{
+  background:var(--header);
+  border-bottom:1px solid var(--line);
+  padding:17px 0;
+  transition:background .25s;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:relative;
+  min-height:43px;
+}
+
+.logo{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:Arial,sans-serif;
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
+  direction:ltr;
+  white-space:nowrap;
+  color:var(--accent);
+}
+
+.logo span{color:var(--accent)}
+
+.theme-btn{
+  background:var(--surface2);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:8px 13px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.theme-btn:hover{border-color:var(--accent)}
+
+.settings-wrapper{
+  position:relative;
+  z-index:100;
+}
+
+.settings-panel{
+  position:absolute;
+  top:calc(100% + 12px);
+  right:0;
+  width:190px;
+  padding:12px;
+  background:var(--surface);
+  border:1px solid var(--accent);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.settings-panel[hidden]{display:none}
+
+.settings-title{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:bold;
+  padding:3px 7px 8px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:3px;
+}
+
+.theme-option{
+  width:100%;
+  padding:9px 11px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:var(--surface2);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:13px;
+  text-align:right;
+  cursor:pointer;
+}
+
+.theme-option:hover{border-color:var(--accent)}
+
+.theme-option.active{
+  border-color:var(--accent);
+  background:var(--quote-bg);
+  color:var(--quote-text);
+  font-weight:bold;
+}
+
+.back{
+  display:inline-block;
+  margin-top:25px;
+  color:var(--accent);
+  font-size:13px;
+  text-decoration:none;
+}
+
+.back:hover{text-decoration:underline}
+
+article{
+  background:var(--paper);
+  margin:20px 0 45px;
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  transition:background .25s,border .25s;
+}
+
+.main-image{margin:0 0 25px}
+
+.main-image img{
+  display:block;
+  width:100%;
+  max-height:460px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.category{
+  display:inline-block;
+  color:var(--quote-text);
+  background:var(--quote-bg);
+  border:2px solid var(--electric);
+  border-radius:7px;
+  padding:5px 14px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+h1{
+  font-size:clamp(25px,6vw,38px);
+  line-height:1.7;
+  margin:10px 0 15px;
+}
+
+.meta{
+  color:var(--muted);
+  font-size:12px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:18px;
+}
+
+.toc{
+  background:var(--surface2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:18px 22px;
+  margin:25px 0 35px;
+}
+
+.toc-title{
+  font-size:15px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.toc ol{
+  margin:0;
+  padding-right:22px;
+}
+
+.toc li{
+  padding:3px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.toc a{
+  color:var(--accent);
+  text-decoration:none;
+}
+
+.toc a:hover{text-decoration:underline}
+
+.content{
+  font-size:15px;
+  color:var(--content);
+  overflow-wrap:anywhere;
+}
+
+.content p{margin:16px 0}
+
+.content h2{
+  font-size:21px;
+  color:var(--ink);
+  margin:38px 0 12px;
+  line-height:1.8;
+  scroll-margin-top:110px;
+}
+
+.content blockquote{
+  border:2px solid var(--electric);
+  background:var(--quote-bg);
+  padding:16px 20px;
+  margin:26px 0;
+  border-radius:7px;
+  color:var(--quote-text);
+  font-size:15px;
+  font-weight:500;
+}
+
+.content figure{margin:30px 0}
+
+.content img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  border-radius:9px;
+  margin:auto;
+}
+
+.content figcaption{
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.review-points{
+  display:grid;
+  gap:16px;
+  margin:35px 0 10px;
+}
+
+.point-box{
+  padding:17px 20px;
+  border-radius:9px;
+  border:1px solid;
+}
+
+.point-title{
+  font-size:16px;
+  font-weight:bold;
+  margin-bottom:9px;
+}
+
+.point-box ul{
+  margin:0;
+  padding-right:22px;
+  font-size:14px;
+}
+
+.point-box li{padding:3px 0}
+
+.positive-box{
+  background:var(--positive-bg);
+  border-color:var(--positive-border);
+  color:var(--positive-text);
+}
+
+.positive-box .point-title{color:var(--positive-border)}
+
+.negative-box{
+  background:var(--negative-bg);
+  border-color:var(--negative-border);
+  color:var(--negative-text);
+}
+
+.negative-box .point-title{color:var(--negative-border)}
+
+/* امتیاز منتقد در محل بلوک */
+
+.content .score{
+  margin:30px 0;
+  padding:20px;
+  background:var(--quote-bg);
+  color:var(--quote-text);
+  border:2px solid var(--electric);
+  border-radius:9px;
+  text-align:center;
+}
+
+.score-label{
+  display:block;
+  color:var(--quote-text);
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.score-value{
+  display:block;
+  color:var(--quote-text);
+  font-size:27px;
+  font-weight:bold;
+  direction:ltr;
+}
+
+.empty-content{
+  color:var(--muted);
+  padding:20px 0;
+  text-align:center;
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:22px 0 30px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+@media(max-width:560px){
+  .wrap{width:min(100% - 24px,800px)}
+  article{padding:20px}
+  .toc{padding:15px}
+  .content{font-size:14px}
+  .content h2{
+    font-size:19px;
+    scroll-margin-top:90px;
+  }
+  .main-image img{max-height:300px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <div class="logo">HYP<span>NA</span></div>
+
+    <div class="settings-wrapper">
+      <button class="theme-btn" id="settingsBtn"
+        type="button" aria-label="تنظیمات"
+        aria-expanded="false">⚙️</button>
+
+      <div class="settings-panel" id="settingsPanel" hidden>
+        <div class="settings-title">تنظیمات پوسته</div>
+        <button class="theme-option" data-theme="dark">🌙 تیره</button>
+        <button class="theme-option" data-theme="light">☀️ روشن</button>
+        <button class="theme-option" data-theme="galactic">🌌 کهکشانی</button>
+        <button class="theme-option" data-theme="classic">🟤 کلاسیک</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="index.html">← بازگشت به صفحهٔ اصلی</a>
+
+  <article id="articleContainer">
+    <div class="empty-content">در حال بارگذاری مقاله...</div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">HYPNA — Cinema Beyond Watching</div>
+</footer>
+
+<script>
+"use strict";
+
+/* THEME */
+
+const settingsBtn = document.getElementById("settingsBtn");
+const settingsPanel = document.getElementById("settingsPanel");
+const themeOptions = document.querySelectorAll(".theme-option");
+
+const themeColors = {
+  dark:"#080F24",
+  light:"#DDF4FF",
+  galactic:"#160B2D",
+  classic:"#E8DDC8"
+};
+
+function applyTheme(theme){
+  const validThemes = ["dark","light","galactic","classic"];
+
+  if(!validThemes.includes(theme)) theme = "dark";
+
+  document.body.classList.remove("light","galactic","classic");
+
+  if(theme !== "dark") document.body.classList.add(theme);
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  if(themeMeta) themeMeta.setAttribute("content",themeColors[theme]);
+
+  themeOptions.forEach(button=>{
+    button.classList.toggle("active",button.dataset.theme===theme);
+  });
+
+  try{
+    localStorage.setItem("hypna_theme",theme);
+  }catch(error){}
+}
+
+function initTheme(){
+  let savedTheme = "dark";
+
+  try{
+    savedTheme = localStorage.getItem("hypna_theme") || "dark";
+  }catch(error){}
+
+  applyTheme(savedTheme);
+}
+
+settingsBtn.addEventListener("click",()=>{
+  const isOpen = !settingsPanel.hidden;
+  settingsPanel.hidden = isOpen;
+  settingsBtn.setAttribute("aria-expanded",String(!isOpen));
+});
+
+themeOptions.forEach(button=>{
+  button.addEventListener("click",()=>{
+    applyTheme(button.dataset.theme);
+    settingsPanel.hidden = true;
+    settingsBtn.setAttribute("aria-expanded","false");
+  });
+});
+
+document.addEventListener("click",event=>{
+  if(!event.target.closest(".settings-wrapper")){
+    settingsPanel.hidden = true;
+    settingsBtn.setAttribute("aria-expanded","false");
+  }
+});
+
+initTheme();
+
+/* UTILITIES */
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function categoryName(type){
+  const categories = {
+    review:"نقد",
+    "نقد":"نقد",
+    "نقد فیلم و سریال":"نقد",
+    analysis:"تحلیل",
+    "تحلیل":"تحلیل",
+    intro:"معرفی",
+    "معرفی":"معرفی",
+    "معرفی فیلم و سریال":"معرفی",
+    news:"خبر",
+    "خبر":"خبر",
+    "اخبار":"خبر",
+    "اخبار سینمایی":"خبر"
+  };
+
+  return categories[String(type || "").trim()] || "مقاله";
+}
+
+function safeImageURL(value){
+  try{
+    const parsed = new URL(String(value ?? "").trim());
+    return parsed.protocol === "https:" ? parsed.href : "";
+  }catch(error){
+    return "";
+  }
+}
+
+function normalizePoints(value){
+  if(!Array.isArray(value)) return [];
+
+  return value.map(item=>{
+    if(typeof item==="string") return item;
+
+    if(item && typeof item==="object"){
+      return item.text || item.content || "";
+    }
+
+    return "";
+  }).map(item=>String(item).trim()).filter(Boolean);
+}
+
+function renderPointBox(title,points,className){
+  if(!points.length) return "";
+
+  return `
+    <section class="point-box ${className}">
+      <div class="point-title">${title}</div>
+      <ul>
+        ${points.map(point=>`<li>${escapeHTML(point)}</li>`).join("")}
+      </ul>
+    </section>
+  `;
+}
+
+/* ARTICLE */
+
+async function loadArticle(){
+  const container = document.getElementById("articleContainer");
+
+  try{
+    let article = null;
+    const articleId = new URLSearchParams(window.location.search).get("id");
+
+    if(articleId){
+      if(!window.supabase){
+        throw new Error("کتابخانهٔ اتصال به پایگاه داده بارگذاری نشد.");
+      }
+
+      const db = window.supabase.createClient(
+        "https://kzrgcvksvlgjhrzxefyy.supabase.co",
+        "sb_publishable_ekObfh54tmygx6lQFYFSLQ_7wFAAzO4"
+      );
+
+      const {data,error} = await db
+        .from("articles")
+        .select("id,data")
+        .eq("id",articleId)
+        .maybeSingle();
+
+      if(error) throw error;
+
+      if(data){
+        article = data.data && typeof data.data==="object"
+          ? {...data.data,id:String(data.id)}
+          : data;
+      }
+
+      const status = String(article?.status || "").trim().toLowerCase();
+
+      if(!article || !["published","منتشرشده","منتشر شده"].includes(status)){
+        container.innerHTML = `
+          <h1>مقاله پیدا نشد</h1>
+          <p>این مقاله وجود ندارد یا هنوز منتشر نشده است.</p>
+        `;
+        return;
+      }
+    }else{
+      /* سازگاری با لینک‌ها و نشست‌های قدیمی */
+      const saved = sessionStorage.getItem("hypna_current_article");
+
+      if(saved) article = JSON.parse(saved);
+    }
+
+    if(!article){
+      container.innerHTML = `
+        <h1>مقاله پیدا نشد</h1>
+        <p>برای مشاهدهٔ مقاله، از صفحهٔ اصلی وارد آن شو.</p>
+      `;
+      return;
+    }
+
+    document.title = `${article.title || "مقاله"} | HYPNA`;
+
+    const description = document.querySelector('meta[name="description"]');
+    if(description){
+      description.setAttribute(
+        "content",
+        `${String(article.title || "مقاله سینمایی")}؛ از مجلهٔ سینمایی HYPNA.`
+      );
+    }
+
+    const articleBlocks = Array.isArray(article.blocks)
+      ? article.blocks
+      : [];
+
+    const contentItems = [];
+    const tocItems = [];
+
+    articleBlocks.forEach((rawBlock,index)=>{
+      const block = rawBlock && typeof rawBlock==="object"
+        ? rawBlock
+        : {};
+
+      const type = String(block.type || "text").toLowerCase();
+
+      const text = String(
+        block.content ??
+        block.text ??
+        block.title ??
+        ""
+      );
+
+      const safeText = escapeHTML(text);
+
+      /* HEADINGS */
+
+      if(["heading","h2","title"].includes(type)){
+        if(!text.trim()) return;
+
+        const headingId = "section-"+index;
+
+        tocItems.push(`
+          <li><a href="#${headingId}">${safeText}</a></li>
+        `);
+
+        contentItems.push(`
+          <h2 id="${headingId}">${safeText}</h2>
+        `);
+
+        return;
+      }
+
+      /* QUOTES */
+
+      if(["quote","blockquote"].includes(type)){
+        if(!text.trim()) return;
+
+        contentItems.push(`
+          <blockquote>${safeText.replace(/\n/g,"<br>")}</blockquote>
+        `);
+
+        return;
+      }
+
+      /* IMAGES */
+
+      if(type==="image"){
+        const url = safeImageURL(
+          block.content || block.url || block.src
+        );
+
+        if(!url) return;
+
+        const caption = String(block.caption || "");
+
+        contentItems.push(`
+          <figure>
+            <img
+              src="${escapeHTML(url)}"
+              alt="${escapeHTML(caption)}"
+              loading="lazy"
+            >
+            ${caption ? `<figcaption>${escapeHTML(caption)}</figcaption>` : ""}
+          </figure>
+        `);
+
+        return;
+      }
+
+      /* CRITIC SCORE — NEW BLOCK */
+
+      if(type==="score"){
+        const value = Number(text);
+
+        if(
+          text.trim()==="" ||
+          !Number.isFinite(value) ||
+          value<0 ||
+          value>10
+        ) return;
+
+        contentItems.push(`
+          <div class="score">
+            <span class="score-label">امتیاز منتقد</span>
+            <span class="score-value">
+              ${escapeHTML(text)} / ۱۰
+            </span>
+          </div>
+        `);
+
+        return;
+      }
+
+      /* TEXT */
+
+      if(text.trim()){
+        contentItems.push(`
+          <p>${safeText.replace(/\n/g,"<br>")}</p>
+        `);
+      }
+    });
+
+    /* FALLBACK FOR OLDER ARTICLES */
+
+    if(!contentItems.length && article.body){
+      contentItems.push(`
+        <p>${escapeHTML(article.body).replace(/\n/g,"<br>")}</p>
+      `);
+    }
+
+    /* MAIN IMAGE */
+
+    const mainImageURL = safeImageURL(article.image);
+
+    const mainImageHTML = mainImageURL
+      ? `
+        <figure class="main-image">
+          <img
+            src="${escapeHTML(mainImageURL)}"
+            alt="${escapeHTML(article.title || "تصویر اصلی مقاله")}"
+            fetchpriority="high"
+          >
+        </figure>
+      `
+      : "";
+
+    /* TABLE OF CONTENTS */
+
+    const tocHTML = tocItems.length
+      ? `
+        <nav class="toc" aria-label="فهرست مطالب">
+          <div class="toc-title">فهرست مطالب</div>
+          <ol>${tocItems.join("")}</ol>
+        </nav>
+      `
+      : "";
+
+    /* POSITIVE AND NEGATIVE POINTS */
+
+    const positivePoints = normalizePoints(article.positives);
+    const negativePoints = normalizePoints(article.negatives);
+
+    const reviewPointsHTML = `
+      <div class="review-points">
+        ${renderPointBox("نقاط مثبت",positivePoints,"positive-box")}
+        ${renderPointBox("نقاط منفی",negativePoints,"negative-box")}
+      </div>
+    `;
+
+    /* FINAL PAGE */
+
+    container.innerHTML = `
+      ${mainImageHTML}
+
+      <div class="category">
+        ${escapeHTML(categoryName(article.type))}
+      </div>
+
+      <h1>${escapeHTML(article.title || "بدون عنوان")}</h1>
+
+      <div class="meta">
+        نویسنده:
+        ${escapeHTML(article.author || "تحریریه Hypna")}
+        ${article.date ? " | تاریخ انتشار: "+escapeHTML(article.date) : ""}
+      </div>
+
+      ${tocHTML}
+
+      <div class="content">
+        ${contentItems.length
+          ? contentItems.join("")
+          : '<p class="empty-content">محتوای این مقاله هنوز نوشته نشده است.</p>'
+        }
+      </div>
+
+      ${reviewPointsHTML}
+    `;
+
+  }catch(error){
+    console.error("Article loading error:",error);
+
+    container.innerHTML = `
+      <h1>خطا در نمایش مقاله</h1>
+      <p>بارگذاری اطلاعات مقاله با مشکل مواجه شد.</p>
+    `;
+  }
+}
+
+loadArticle();
+</script>
+
+</body>
+</html>

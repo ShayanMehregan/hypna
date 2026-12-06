@@ -1,0 +1,1520 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080F24">
+<title>HYPNA | Cinema Beyond Watching</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080F24;
+  --surface:#101B35;
+  --surface2:#172442;
+  --text:#F4F7FF;
+  --muted:#A0ADC5;
+  --line:#263552;
+  --blue:#4169E1;
+  --hot-bg:#c9e8ff;
+  --menu-bg:#080F24;
+  --menu-border:#4169E1;
+  --hot-text:#15243c;
+  --shadow:0 12px 35px rgba(0,0,0,.24);
+}
+
+body.light{
+  --bg:#DDF4FF;
+  --surface:#F2FAFF;
+  --surface2:#EAF6FC;
+  --text:#172B43;
+  --muted:#647B91;
+  --line:#C5DFEC;
+  --blue:#3157C8;
+  --hot-bg:#172b50;
+  --hot-text:#edf5ff;
+  --menu-bg:#CBEAFF;
+--menu-border:#168BFF;
+  --shadow:0 12px 35px rgba(30,65,90,.08);
+}
+
+body.galactic{
+  --bg:#160B2D;
+  --surface:#21113F;
+  --surface2:#301A52;
+  --text:#F6EDFF;
+  --muted:#C1ACDF;
+  --line:#553477;
+  --blue:#A477F5;
+  --hot-bg:#392064;
+  --hot-text:#F0E5FF;
+  --menu-bg:#1B0D35;
+  --menu-border:#A477F5;
+  --shadow:0 12px 35px rgba(100,45,180,.28);
+}
+
+
+body.classic{
+  --bg:#E8DDC8;
+  --surface:#F4EBDD;
+  --surface2:#DDD0B9;
+  --text:#29251F;
+  --muted:#756B5D;
+  --line:#C5B69D;
+  --blue:#76533A;
+  --hot-bg:#29251F;
+  --hot-text:#F4EBDD;
+  --menu-bg:#E0D2BA;
+  --menu-border:#76533A;
+  --shadow:0 12px 35px rgba(65,48,30,.12);
+}
+
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family: "Vazirmatn", sans-serif;
+  min-height:100vh;
+  transition:background .25s,color .25s;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.container{
+  width:min(1120px,calc(100% - 36px));
+  margin:auto;
+}
+
+/* HEADER */
+
+.header{
+  height:112px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  position:relative;
+  z-index:20;
+  background:var(--bg);
+}
+
+.header-inner{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  width:100%;
+  gap:10px;
+}
+
+.header-right{
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+}
+
+.header-left{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+}
+
+.menu-button,.theme-button{
+  width:43px;
+  height:43px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--surface);
+  color:var(--text);
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  transition:.2s;
+}
+
+.menu-button:hover,.theme-button:hover{
+  border-color:var(--blue);
+  color:var(--blue);
+}
+
+.brand{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  background:transparent;
+  border:0;
+  cursor:pointer;
+}
+
+.brand-image{
+  width:67px;
+  height:67px;
+  object-fit:contain;
+  border-radius:12px;
+  display:block;
+}
+
+.brand-name{
+  direction:ltr;
+  font-family:Arial,sans-serif;
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:5px;
+  line-height:1.3;
+
+  background:linear-gradient(
+    90deg,
+    #9B75FF,
+    #438BFF
+  );
+
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* LIGHT */
+body.light .brand-name{
+  background:linear-gradient(
+    90deg,
+    #168BFF,
+    #3157C8
+  );
+
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+
+/* GALACTIC */
+body.galactic .brand-name{
+  background:linear-gradient(
+    90deg,
+    #D69BFF,
+    #A477F5
+  );
+
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+
+/* CLASSIC */
+body.classic .brand-name{
+  background:linear-gradient(
+    90deg,
+    #A47750,
+    #76533A
+  );
+
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+
+/* SIDE MENU */
+
+.menu-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:40;
+  opacity:0;
+  visibility:hidden;
+  transition:.25s;
+}
+
+.menu-backdrop.active{
+  opacity:1;
+  visibility:visible;
+}
+
+.side-menu{
+  position:fixed;
+  top:0;
+  right:0;
+  height:100dvh;
+  width:min(300px,50vw);
+  min-width:190px;
+
+  background:var(--menu-bg);
+
+  border-top:2px solid var(--menu-border);
+  border-left:2px solid var(--menu-border);
+  border-bottom:2px solid var(--menu-border);
+  border-right:none;
+
+  z-index:50;
+  padding:22px 14px;
+  transform:translateX(105%);
+  transition:transform .28s ease;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  overflow-y:auto;
+}
+
+.side-menu.active{transform:translateX(0)}
+
+.menu-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+}
+
+.menu-heading{
+  font-size:16px;
+  font-weight:800;
+}
+
+.menu-close{
+  width:34px;
+  height:34px;
+  border:1px solid var(--line);
+  background:var(--surface2);
+  color:var(--text);
+  border-radius:10px;
+  font-size:20px;
+}
+
+.menu-links{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.menu-category{
+  width:100%;
+  text-align:right;
+  padding:13px 10px;
+  border:1px solid transparent;
+  border-radius:11px;
+  color:var(--text);
+  background:transparent;
+  font-size:16px;
+  line-height:1.8;
+  transition:.2s;
+}
+
+.menu-category:hover,
+.menu-category.active{
+  background:rgba(65,105,225,.13);
+  border-color:rgba(65,105,225,.25);
+  color:var(--blue);
+}
+
+.menu-footer{
+  margin-top:auto;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.9;
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  direction:ltr;
+}
+
+/* SETTINGS PANEL */
+
+.menu-settings{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.settings-trigger{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  cursor:pointer;
+}
+
+.settings-options{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  padding:12px;
+  margin-top:8px;
+  background:var(--surface);
+  border:1px solid var(--blue);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+}
+
+.settings-options[hidden]{
+  display:none;
+}
+
+.settings-title{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:bold;
+  padding:3px 7px 8px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:3px;
+}
+
+.theme-option{
+  width:100%;
+  padding:9px 11px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:var(--surface2);
+  color:var(--text);
+  font-family:inherit;
+  font-size:13px;
+  text-align:right;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.theme-option:hover{
+  border-color:var(--blue);
+}
+
+.theme-option.active{
+  border-color:var(--blue);
+  background:var(--surface2);
+  color:var(--blue);
+  font-weight:bold;
+}
+
+/* MAIN */
+
+main{padding-bottom:20px}
+
+/* HOT ARTICLES */
+
+.section{margin-top:30px}
+
+.hot-heading{
+  display:inline-flex;
+  align-items:center;
+  padding:12px 19px;
+  margin-bottom:18px;
+  border-radius:12px;
+  background:var(--hot-bg);
+  color:var(--hot-text);
+  font-size:17px;
+  font-weight:900;
+  border:2px solid var(--blue);
+  box-shadow:var(--shadow);
+}
+
+.hot-slider{
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:2px 1px 12px;
+}
+
+.hot-slider::-webkit-scrollbar{display:none}
+
+.hot-card{
+  flex:0 0 min(290px,76vw);
+  scroll-snap-align:start;
+  cursor:pointer;
+  min-width:0;
+}
+
+.hot-image-wrap{
+  width:100%;
+  aspect-ratio:16/10;
+  border-radius:15px;
+  overflow:hidden;
+  background:var(--surface2);
+}
+
+.hot-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .4s;
+}
+
+.hot-card:hover .hot-image{transform:scale(1.045)}
+
+.hot-title{
+  font-size:16px;
+  font-weight:900;
+  line-height:1.9;
+  margin-top:10px;
+  padding:0 2px;
+}
+
+.slider-dots{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  margin-top:5px;
+}
+
+.slider-dot{
+  width:6px;
+  height:6px;
+  border-radius:10px;
+  background:var(--line);
+  transition:.2s;
+}
+
+.slider-dot.active{
+  width:20px;
+  background:var(--blue);
+}
+
+/* SEARCH AND FILTERS */
+
+.controls{
+  margin-top:35px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:var(--surface);
+}
+
+.search-wrap{position:relative}
+
+.search-icon{
+  position:absolute;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  font-size:20px;
+  pointer-events:none;
+}
+
+.main-search{
+  width:100%;
+  height:51px;
+  padding:0 45px 0 15px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  outline:none;
+  background:var(--bg);
+  color:var(--text);
+  font-size:13px;
+  transition:.2s;
+}
+
+.main-search:focus{border-color:var(--blue)}
+
+.filters{
+  display:grid;
+  grid-template-columns:1fr 1.25fr;
+  gap:10px;
+  margin-top:12px;
+}
+
+.filter-select{
+  width:100%;
+  height:49px;
+  padding:0 12px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  outline:none;
+  background:var(--surface2);
+  color:var(--text);
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.filter-select:focus{border-color:var(--blue)}
+
+.filter-select option{
+  background:var(--surface);
+  color:var(--text);
+}
+
+/* ARTICLE LIST */
+
+.articles-section{
+  margin-top:35px;
+  min-height:250px;
+}
+
+.articles-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:17px;
+}
+
+.articles-heading h2{
+  font-size:20px;
+  font-weight:900;
+}
+
+.article-count{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.articles-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:13px;
+}
+
+.article-card{
+  display:grid;
+  grid-template-columns:125px minmax(0,1fr);
+  gap:15px;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--surface);
+  cursor:pointer;
+  transition:border-color .2s,transform .2s;
+  min-width:0;
+}
+
+.article-card:hover{
+  border-color:var(--blue);
+  transform:translateY(-2px);
+}
+
+.article-image-wrap{
+  width:125px;
+  height:125px;
+  border-radius:10px;
+  overflow:hidden;
+  background:var(--surface2);
+}
+
+.article-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.article-info{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:9px;
+}
+
+.article-category{
+  color:var(--blue);
+  font-size:13px;
+  font-weight:800;
+}
+
+.article-title{
+  font-size:16px;
+  font-weight:900;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+
+.article-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.empty-state,.loading-state,.error-state{
+  text-align:center;
+  padding:45px 15px;
+  color:var(--muted);
+  border:1px dashed var(--line);
+  border-radius:15px;
+  font-size:13px;
+  line-height:2;
+}
+
+.error-state{color:#e36b6b}
+
+.retry-button{
+  display:block;
+  margin:12px auto 0;
+  padding:9px 18px;
+  border:0;
+  border-radius:9px;
+  background:var(--blue);
+  color:#fff;
+}
+
+/* FOOTER */
+
+.footer{
+  margin-top:65px;
+  padding:27px 0 30px;
+  border-top:1px solid var(--line);
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.footer-brand{
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.footer-tagline{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:6px;
+}
+
+.footer-copy{
+  color:var(--muted);
+  font-size:10px;
+  direction:ltr;
+}
+
+/* RESPONSIVE */
+
+/* DESKTOP */
+
+@media(min-width:700px){
+
+  /* HOT SLIDER */
+  .hot-slider{
+    overflow-x:auto;
+    overflow-y:hidden;
+  }
+
+.hot-card{
+  flex:0 0 55%;
+  max-width:55%;
+}
+
+  /* ARTICLE LIST */
+  .articles-grid{
+    grid-template-columns:1fr;
+  }
+
+  /* MENU BUTTON */
+  .menu-button{
+    width:54px;
+    height:54px;
+    font-size:24px;
+  }
+
+  .header-right{
+    padding-right:10px;
+  }
+
+  /* CENTER LOGO */
+  .brand{
+    transform:translateY(7px);
+  }
+
+}
+
+@media(max-width:420px){
+  .container{width:calc(100% - 26px)}
+
+  .header{height:105px}
+
+  .brand-image{
+    width:61px;
+    height:61px;
+  }
+
+  .brand-name{
+    font-size:21px;
+    letter-spacing:3px;
+  }
+
+  .menu-button,.theme-button{
+    width:39px;
+    height:39px;
+  }
+
+  .controls{padding:13px}
+
+  .filters{grid-template-columns:1fr 1fr}
+
+  .filter-select{
+    font-size:15px;
+    padding:0 7px;
+  }
+
+  .article-card{
+    grid-template-columns:105px minmax(0,1fr);
+    gap:11px;
+    padding:10px;
+  }
+
+  .article-image-wrap{
+    width:105px;
+    height:115px;
+  }
+
+  .article-title{font-size:14px}
+  .article-category{font-size:12px}
+  .hot-title{font-size:15px}
+  .hot-heading{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+
+    <div class="header-right">
+      <button class="menu-button" id="menuOpen" aria-label="باز کردن منو">☰</button>
+    </div>
+
+    <button class="brand" id="homeLogo" aria-label="بازگشت به صفحه اصلی">
+      <span class="brand-name">HYPNA</span>
+    </button>
+
+<div class="header-left"></div>
+
+  </div>
+</header>
+
+<div class="menu-backdrop" id="menuBackdrop"></div>
+
+<aside class="side-menu" id="sideMenu">
+  <div class="menu-top">
+    <div class="menu-heading">منوی HYPNA</div>
+    <button class="menu-close" id="menuClose" aria-label="بستن منو">×</button>
+  </div>
+<div class="menu-settings">
+
+  <button
+    class="menu-category settings-trigger"
+    id="settingsToggle"
+    type="button"
+    aria-expanded="false"
+  >
+    ⚙️ تنظیمات
+    <span id="settingsArrow">⌄</span>
+  </button>
+
+  <div class="settings-options" id="settingsOptions" hidden>
+
+    <div class="settings-title">انتخاب پوسته</div>
+
+    <button class="theme-option" data-theme="dark">
+      🌙 تیره
+    </button>
+
+    <button class="theme-option" data-theme="light">
+      ☀️ روشن
+    </button>
+
+    <button class="theme-option" data-theme="galactic">
+      🌌 کهکشانی
+    </button>
+
+    <button class="theme-option" data-theme="classic">
+      🟤 کلاسیک
+    </button>
+
+  </div>
+
+</div>
+  <nav class="menu-links">
+    <button class="menu-category" data-menu-category="اخبار سینمایی">اخبار سینمایی</button>
+    <button class="menu-category" data-menu-category="نقد فیلم و سریال">نقد فیلم و سریال</button>
+    <button class="menu-category" data-menu-category="تحلیل">تحلیل</button>
+    <button class="menu-category" data-menu-category="معرفی فیلم و سریال">معرفی فیلم و سریال</button>
+  </nav>
+
+  <div class="menu-footer">
+    HYPNA — Cinema Beyond Watching
+  </div>
+</aside>
+
+<main class="container" id="homePage">
+
+  <section class="section" id="hotSection">
+    <h2 class="hot-heading">مقالات داغ هفته</h2>
+
+    <div class="hot-slider" id="hotSlider">
+      <div class="loading-state">در حال دریافت مقاله‌ها...</div>
+    </div>
+
+    <div class="slider-dots" id="sliderDots"></div>
+  </section>
+
+  <section class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input
+        type="search"
+        class="main-search"
+        id="mainSearch"
+        placeholder="جست‌وجو در مقالات..."
+        autocomplete="off"
+      >
+    </div>
+
+<div class="filters">
+  <select class="filter-select" id="categoryFilter" aria-label="دسته‌بندی مقالات">
+    <option value="همه">همه</option>
+    <option value="اخبار سینمایی">اخبار سینمایی</option>
+    <option value="نقد فیلم و سریال">نقد فیلم و سریال</option>
+    <option value="تحلیل">تحلیل</option>
+    <option value="معرفی فیلم و سریال">معرفی فیلم و سریال</option>
+  </select>
+</div>
+  </section>
+
+  <section class="articles-section">
+    <div class="articles-heading">
+      <h2>آخرین مقالات</h2>
+      <span class="article-count" id="articleCount"></span>
+    </div>
+
+    <div class="articles-grid" id="articlesList">
+      <div class="loading-state">در حال بارگذاری مقالات...</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">HYPNA</div>
+      <div class="footer-tagline">سینما، فراتر از تماشا</div>
+    </div>
+    <div class="footer-copy">HYPNA — Cinema Beyond Watching</div>
+  </div>
+</footer>
+
+<script>
+/* SUPABASE */
+
+const SUPABASE_URL = "https://kzrgcvksvlgjhrzxefyy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ekObfh54tmygx6lQFYFSLQ_7wFAAzO4";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* STATE */
+
+let articles = [];
+let currentCategory = "همه";
+let currentSearch = "";
+let sliderObserver = null;
+
+/* ELEMENTS */
+
+const articlesList = document.getElementById("articlesList");
+const hotSlider = document.getElementById("hotSlider");
+const sliderDots = document.getElementById("sliderDots");
+const articleCount = document.getElementById("articleCount");
+
+const mainSearch = document.getElementById("mainSearch");
+const sortFilter = document.getElementById("sortFilter");
+const categoryFilter = document.getElementById("categoryFilter");
+
+const sideMenu = document.getElementById("sideMenu");
+const menuBackdrop = document.getElementById("menuBackdrop");
+
+/* HELPERS */
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function safeImageURL(value){
+  try{
+    const url = new URL(String(value ?? "").trim());
+    return url.protocol === "https:" ? url.href : "";
+  }catch(error){
+    return "";
+  }
+}
+
+function normalizeCategory(type){
+  const value = String(type || "").trim().toLowerCase();
+
+  const map = {
+    news:"اخبار سینمایی",
+    خبر:"اخبار سینمایی",
+    اخبار:"اخبار سینمایی",
+    "اخبار سینمایی":"اخبار سینمایی",
+
+    review:"نقد فیلم و سریال",
+    نقد:"نقد فیلم و سریال",
+    "نقد و بررسی":"نقد فیلم و سریال",
+    "نقد فیلم و سریال":"نقد فیلم و سریال",
+
+    analysis:"تحلیل",
+    تحلیل:"تحلیل",
+
+    intro:"معرفی فیلم و سریال",
+    معرفی:"معرفی فیلم و سریال",
+    "معرفی فیلم":"معرفی فیلم و سریال",
+    "معرفی فیلم و سریال":"معرفی فیلم و سریال"
+  };
+
+  return map[value] || String(type || "سایر");
+}
+
+function normalizeDigits(value){
+  const persian = "۰۱۲۳۴۵۶۷۸۹";
+  const arabic = "٠١٢٣٤٥٦٧٨٩";
+
+  return String(value ?? "")
+    .replace(/[۰-۹]/g,d=>persian.indexOf(d))
+    .replace(/[٠-٩]/g,d=>arabic.indexOf(d));
+}
+
+function getDateValue(article){
+  const raw = normalizeDigits(
+    article.updated || article.date || article.created || ""
+  ).trim();
+
+  if(!raw) return 0;
+
+  const parsed = Date.parse(raw);
+  if(!Number.isNaN(parsed)) return parsed;
+
+  const match = raw.match(/(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})/);
+
+  if(match){
+    return (
+      Number(match[1]) * 10000 +
+      Number(match[2]) * 100 +
+      Number(match[3])
+    );
+  }
+
+  return 0;
+}
+
+function formatScore(value){
+  const number = Number(value);
+  return Number.isFinite(number) ? number : 0;
+}
+
+function normalizeArticle(row,index){
+  const article = row.data || row;
+
+  return {
+    id:String(article.id || row.id || index),
+    title:String(article.title || "بدون عنوان"),
+    type:normalizeCategory(article.type),
+    author:String(article.author || "تحریریه HYPNA"),
+    date:String(article.date || article.created || ""),
+    updated:String(article.updated || ""),
+    score:formatScore(article.score),
+    image:String(article.image || ""),
+    positives:article.positives ?? [],
+     negatives:article.negatives ?? [],
+    blocks:Array.isArray(article.blocks) ? article.blocks : [],
+    body:String(article.body || ""),
+    work:String(article.work || ""),
+    status:String(article.status || "")
+  };
+}
+
+function getArticleDate(article){
+  return getDateValue(article);
+}
+
+function getImageHTML(src,alt,className){
+  src = safeImageURL(src);
+
+  if(!src){
+    return `<div class="${className}" style="display:grid;place-items:center;color:var(--muted);font-size:12px;">HYPNA</div>`;
+  }
+
+  return `
+    <img
+      class="${className}"
+      src="${escapeHTML(src)}"
+      alt="${escapeHTML(alt)}"
+      loading="lazy"
+      onerror="this.style.display='none';"
+    >
+  `;
+}
+
+
+
+/* ARTICLE NAVIGATION */
+
+function openArticle(article){
+  if(!article || !article.id) return;
+
+  try{
+    sessionStorage.setItem(
+      "hypna_current_article",
+      JSON.stringify(article)
+    );
+  }catch(error){
+    console.warn("Session storage unavailable:",error);
+  }
+
+  window.location.href =
+    "article.html?id="+encodeURIComponent(String(article.id));
+}
+
+/* HOT SLIDER */
+
+function renderHotArticles(){
+  const latest = [...articles]
+    .sort((a,b)=>getArticleDate(b)-getArticleDate(a))
+    .slice(0,5);
+
+  if(!latest.length){
+    hotSlider.innerHTML = `
+      <div class="empty-state">هنوز مقاله‌ای برای نمایش وجود ندارد.</div>
+    `;
+    sliderDots.innerHTML = "";
+    return;
+  }
+
+  hotSlider.innerHTML = latest.map((article,index)=>`
+    <article
+      class="hot-card"
+      data-hot-index="${index}"
+      data-article-id="${escapeHTML(article.id)}"
+      tabindex="0"
+      role="button"
+      aria-label="${escapeHTML(article.title)}"
+    >
+      <div class="hot-image-wrap">
+        ${getImageHTML(article.image,article.title,"hot-image")}
+      </div>
+      <h3 class="hot-title">${escapeHTML(article.title)}</h3>
+    </article>
+  `).join("");
+
+  sliderDots.innerHTML = latest.map((_,index)=>`
+    <span class="slider-dot ${index===0?"active":""}"></span>
+  `).join("");
+
+  hotSlider.querySelectorAll(".hot-card").forEach(card=>{
+    const article = latest.find(item=>item.id===card.dataset.articleId);
+
+    card.addEventListener("click",()=>{
+      if(article) openArticle(article);
+    });
+
+    card.addEventListener("keydown",event=>{
+      if(event.key==="Enter" || event.key===" "){
+        event.preventDefault();
+        if(article) openArticle(article);
+      }
+    });
+  });
+
+  setupSliderDots();
+}
+
+function setupSliderDots(){
+  if(sliderObserver){
+    sliderObserver.disconnect();
+  }
+
+  const cards = [...hotSlider.querySelectorAll(".hot-card")];
+  const dots = [...sliderDots.querySelectorAll(".slider-dot")];
+
+  if(!cards.length || !dots.length) return;
+
+  if(!("IntersectionObserver" in window)) return;
+
+  sliderObserver = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const index = Number(entry.target.dataset.hotIndex);
+
+        dots.forEach((dot,i)=>{
+          dot.classList.toggle("active",i===index);
+        });
+      }
+    });
+  },{
+    root:hotSlider,
+    threshold:.65
+  });
+
+  cards.forEach(card=>sliderObserver.observe(card));
+}
+
+/* FILTERING AND SORTING */
+
+function getFilteredArticles(){
+  let result = [...articles];
+
+  if(currentCategory !== "همه"){
+    result = result.filter(article=>article.type===currentCategory);
+  }
+
+  if(currentSearch.trim()){
+    const query = currentSearch.trim().toLowerCase();
+
+    result = result.filter(article=>{
+      const searchable = [
+        article.title,
+        article.author,
+        article.type,
+        article.body,
+        ...article.blocks.map(block =>
+  block?.content || block?.text || block?.title || block?.caption || ""
+)
+      ].join(" ").toLowerCase();
+
+      return searchable.includes(query);
+    });
+  }
+
+  result.sort((a,b)=>getArticleDate(b)-getArticleDate(a));
+
+  return result;
+}
+
+function renderArticles(){
+  const result = getFilteredArticles();
+
+  articleCount.textContent = `${result.length} مقاله`;
+
+
+if(!result.length){
+    articlesList.innerHTML = `
+      <div class="empty-state">
+        مقاله‌ای با این مشخصات پیدا نشد.
+      </div>
+    `;
+    return;
+  }
+
+  articlesList.innerHTML = result.map(article=>`
+    <article
+      class="article-card"
+      data-article-id="${escapeHTML(article.id)}"
+      tabindex="0"
+      role="button"
+      aria-label="${escapeHTML(article.title)}"
+    >
+      <div class="article-image-wrap">
+        ${getImageHTML(article.image,article.title,"article-image")}
+      </div>
+
+      <div class="article-info">
+        <span class="article-category">${escapeHTML(article.type)}</span>
+
+        <h3 class="article-title">
+          ${escapeHTML(article.title)}
+        </h3>
+
+        <div class="article-meta">
+          <span>${escapeHTML(article.author)}</span>
+          ${article.date ? `<span>${escapeHTML(article.date)}</span>` : ""}
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  articlesList.querySelectorAll(".article-card").forEach(card=>{
+    const article = result.find(item=>item.id===card.dataset.articleId);
+
+    card.addEventListener("click",()=>{
+      if(article) openArticle(article);
+    });
+
+    card.addEventListener("keydown",event=>{
+      if(event.key==="Enter" || event.key===" "){
+        event.preventDefault();
+        if(article) openArticle(article);
+      }
+    });
+  });
+}
+
+/* LOAD ARTICLES */
+
+async function refreshData(){
+  articlesList.innerHTML = `
+    <div class="loading-state">در حال بارگذاری مقالات...</div>
+  `;
+
+  hotSlider.innerHTML = `
+    <div class="loading-state">در حال دریافت مقاله‌ها...</div>
+  `;
+
+  try{
+    const {data,error} = await db
+      .from("articles")
+      .select("id,data");
+
+    if(error) throw error;
+
+    articles = (data || [])
+      .map((row,index)=>normalizeArticle(row,index))
+      .filter(article=>{
+        const status = article.status.trim().toLowerCase();
+
+        return status==="published" ||
+               status==="منتشرشده" ||
+               status==="منتشر شده";
+      });
+
+    renderHotArticles();
+    renderArticles();
+
+  }catch(error){
+    console.error("Loading articles failed:",error);
+
+    articlesList.innerHTML = `
+      <div class="error-state">
+        دریافت مقالات با خطا روبه‌رو شد.
+        <button class="retry-button" id="retryLoad">تلاش دوباره</button>
+      </div>
+    `;
+
+    hotSlider.innerHTML = `
+      <div class="error-state">خطا در دریافت مقاله‌ها</div>
+    `;
+
+    document.getElementById("retryLoad")
+      ?.addEventListener("click",refreshData);
+  }
+}
+
+/* SEARCH */
+
+mainSearch.addEventListener("input",()=>{
+  currentSearch = mainSearch.value;
+  renderArticles();
+});
+
+categoryFilter.addEventListener("change",()=>{
+  currentCategory = categoryFilter.value;
+  updateMenuActiveState();
+  renderArticles();
+});
+
+/* MENU */
+
+function openMenu(){
+  sideMenu.classList.add("active");
+  menuBackdrop.classList.add("active");
+  document.body.style.overflow="hidden";
+}
+
+function closeMenu(){
+  sideMenu.classList.remove("active");
+  menuBackdrop.classList.remove("active");
+  document.body.style.overflow="";
+}
+
+document.getElementById("menuOpen").addEventListener("click",openMenu);
+document.getElementById("menuClose").addEventListener("click",closeMenu);
+menuBackdrop.addEventListener("click",closeMenu);
+
+document.querySelectorAll("[data-menu-category]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    currentCategory = button.dataset.menuCategory;
+    categoryFilter.value = currentCategory;
+
+    updateMenuActiveState();
+    renderArticles();
+    closeMenu();
+
+    document.querySelector(".controls")
+      .scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+
+function updateMenuActiveState(){
+  document.querySelectorAll("[data-menu-category]").forEach(button=>{
+    button.classList.toggle(
+      "active",
+      button.dataset.menuCategory===currentCategory
+    );
+  });
+}
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape") closeMenu();
+});
+
+/* LOGO: RETURN HOME */
+
+document.getElementById("homeLogo").addEventListener("click",()=>{
+  window.location.href = "index.html";
+});
+
+
+
+/* THEME & SETTINGS */
+
+const settingsToggle = document.getElementById("settingsToggle");
+const settingsOptions = document.getElementById("settingsOptions");
+const settingsArrow = document.getElementById("settingsArrow");
+const themeOptions = document.querySelectorAll(".theme-option");
+
+const themeColors = {
+  dark: "#080F24",
+  light: "#DDF4FF",
+  galactic: "#160B2D",
+  classic: "#E8DDC8"
+};
+
+function applyTheme(theme) {
+
+  const validThemes = ["dark", "light", "galactic", "classic"];
+
+  if (!validThemes.includes(theme)) {
+    theme = "dark";
+  }
+
+  document.body.classList.remove("light", "galactic", "classic");
+
+  if (theme !== "dark") {
+    document.body.classList.add(theme);
+  }
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  if (themeMeta) {
+    themeMeta.setAttribute("content", themeColors[theme]);
+  }
+
+  themeOptions.forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.theme === theme
+    );
+  });
+
+  try {
+    localStorage.setItem("hypna_theme", theme);
+  } catch(error) {}
+}
+
+function initTheme() {
+
+  let savedTheme = "dark";
+
+  try {
+    savedTheme = localStorage.getItem("hypna_theme") || "dark";
+  } catch(error) {}
+
+  applyTheme(savedTheme);
+}
+
+settingsToggle.addEventListener("click", () => {
+
+  const isOpen = !settingsOptions.hidden;
+
+  settingsOptions.hidden = isOpen;
+
+  settingsToggle.setAttribute("aria-expanded", String(!isOpen));
+
+  settingsArrow.textContent = isOpen ? "⌄" : "⌃";
+});
+
+themeOptions.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    applyTheme(button.dataset.theme);
+
+    settingsOptions.hidden = true;
+
+    settingsToggle.setAttribute("aria-expanded", "false");
+
+    settingsArrow.textContent = "⌄";
+
+  });
+
+});
+
+initTheme();
+
+
+/* INITIALIZE */
+
+refreshData();
+
+let lastRefreshTime = Date.now();
+
+document.addEventListener("visibilitychange",()=>{
+  if(
+    document.visibilityState==="visible" &&
+    Date.now()-lastRefreshTime>60000
+  ){
+    lastRefreshTime=Date.now();
+    refreshData();
+  }
+});
+
+let isDragging = false;
+let startX = 0;
+let scrollStart = 0;
+
+hotSlider.addEventListener("mousedown", (e) => {
+  isDragging = true;
+  startX = e.pageX;
+  scrollStart = hotSlider.scrollLeft;
+  hotSlider.style.cursor = "grabbing";
+});
+
+hotSlider.addEventListener("mouseup", () => {
+  isDragging = false;
+  hotSlider.style.cursor = "grab";
+});
+
+hotSlider.addEventListener("mouseleave", () => {
+  isDragging = false;
+  hotSlider.style.cursor = "grab";
+});
+
+hotSlider.addEventListener("mousemove", (e) => {
+  if (!isDragging) return;
+
+  e.preventDefault();
+
+  const distance = e.pageX - startX;
+  hotSlider.scrollLeft = scrollStart - distance;
+});
+
+</script>
+
+</body>
+</html>

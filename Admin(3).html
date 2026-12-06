@@ -1,0 +1,1620 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>HYPNA | مدیریت محتوا</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080808;
+  --surface:#111;
+  --surface2:#191919;
+  --text:#f5f5f5;
+  --muted:#999;
+  --border:#292929;
+  --accent:#4169e1;
+  --danger:#dc4545;
+  --radius:13px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Vazirmatn",sans-serif;
+  line-height:1.8;
+}
+body.light{
+  --bg:#fff;
+  --surface:#f5f5f5;
+  --surface2:#eaeaea;
+  --text:#080808;
+  --muted:#666;
+  --border:#ddd;
+  --accent:#3157c8;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+header{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:12px 4%;
+}
+.topbar{
+  max-width:1150px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+.logo span{color:var(--accent)}
+nav,.actions,.toolbar,.block-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+nav button{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:13px;
+}
+nav button.active,nav button:hover{
+  background:var(--accent);
+  color:white;
+}
+.container{
+  max-width:1050px;
+  margin:30px auto;
+  padding:0 16px 60px;
+}
+.view{display:none}
+.view.active{display:block}
+h1{font-size:25px;margin:0 0 8px}
+h2{font-size:19px;margin:0 0 15px}
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:20px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:25px 0;
+}
+.stat,.panel,.article-card,.editor-block{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:17px;
+}
+.stat small{color:var(--muted)}
+.stat strong{
+  display:block;
+  font-size:27px;
+  color:var(--accent);
+}
+.btn{
+  border:1px solid var(--border);
+  background:var(--surface2);
+  color:var(--text);
+  padding:9px 15px;
+  border-radius:9px;
+  font-size:13px;
+}
+.btn.primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:white;
+}
+.btn.danger{
+  color:var(--danger);
+  border-color:var(--danger);
+}
+.btn:hover{filter:brightness(1.12)}
+.actions,.toolbar{margin-top:15px}
+input,textarea,select{
+  width:100%;
+  background:var(--surface2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:11px;
+  outline:none;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--accent);
+}
+textarea{
+  resize:vertical;
+  min-height:110px;
+}
+.field{margin:15px 0}
+.field label{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+.article-list{display:grid;gap:12px}
+.article-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.article-card h3{font-size:15px;margin:0}
+.article-card p{
+  font-size:12px;
+  color:var(--muted);
+  margin:5px 0;
+}
+.status{
+  display:inline-block;
+  font-size:11px;
+  padding:3px 9px;
+  border-radius:20px;
+  background:var(--surface2);
+}
+.status.published{color:#5bc68a}
+.status.draft{color:#e4b75a}
+.editor-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.editor-block{margin:12px 0}
+.block-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+}
+.block-head strong{font-size:13px}
+.block-actions button{
+  border:1px solid var(--border);
+  background:var(--surface2);
+  color:var(--text);
+  border-radius:6px;
+  padding:4px 9px;
+}
+.preview{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px;
+  margin-top:20px;
+}
+.preview h2{font-size:23px}
+.preview img{
+  max-width:100%;
+  border-radius:10px;
+  margin:12px 0;
+}
+.preview blockquote{
+  border-right:3px solid var(--accent);
+  padding-right:13px;
+  color:var(--muted);
+}
+.preview-score{
+  margin:25px 0;
+  padding:15px;
+  border:2px solid var(--accent);
+  border-radius:10px;
+  text-align:center;
+}
+.preview-score span{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+}
+.preview-score strong{
+  display:block;
+  font-size:25px;
+  color:var(--accent);
+}
+.preview-points{
+  margin-top:20px;
+  padding:15px;
+  border-radius:10px;
+}
+.preview-points h3{
+  margin:0 0 10px;
+  font-size:16px;
+}
+.preview-points ul{
+  margin:0;
+  padding-right:20px;
+}
+.preview-positive{
+  background:#102d29;
+  border-right:3px solid #35bfa0;
+  color:#d5f5ec;
+}
+.preview-positive h3{color:#35bfa0}
+.preview-negative{
+  background:#35172f;
+  border-right:3px solid #c05a9b;
+  color:#f2d5e9;
+}
+.preview-negative h3{color:#c05a9b}
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:35px 10px;
+  border:1px dashed var(--border);
+  border-radius:var(--radius);
+}
+#loginPanel{
+  max-width:420px;
+  margin:70px auto;
+  padding:24px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:13px;
+}
+#loginMessage{
+  font-size:13px;
+  color:var(--muted);
+  min-height:24px;
+}
+#appShell{display:none}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:25px;
+}
+#previewContainer:empty{display:none}
+#previewContainer{margin-top:20px}
+
+@media(max-width:650px){
+  .stats{grid-template-columns:1fr 1fr}
+  .editor-grid{grid-template-columns:1fr}
+  .topbar{justify-content:center}
+  nav{justify-content:center}
+  .container{margin-top:22px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="loginPanel">
+  <div class="logo">HYP<span>NA</span></div>
+  <h2 style="margin-top:20px">ورود مدیر</h2>
+
+  <div class="field">
+    <label for="loginEmail">ایمیل</label>
+    <input id="loginEmail" type="email"
+      placeholder="ایمیل حساب مدیر"
+      autocomplete="username">
+  </div>
+
+  <div class="field">
+    <label for="loginPassword">رمز عبور</label>
+    <input id="loginPassword" type="password"
+      placeholder="رمز عبور"
+      autocomplete="current-password">
+  </div>
+
+  <button class="btn primary" id="loginBtn" style="width:100%">
+    ورود به پنل
+  </button>
+
+  <p id="loginMessage" role="status" aria-live="polite"></p>
+</section>
+
+<div id="appShell">
+
+<header>
+  <div class="topbar">
+    <div class="logo">HYP<span>NA</span></div>
+
+    <nav>
+      <button class="active" data-view="dashboard">داشبورد</button>
+      <button data-view="articles">مقالات</button>
+      <button data-view="editor">مقاله جدید</button>
+      <button data-view="settings">تنظیمات</button>
+    </nav>
+
+    <div class="actions">
+      <button class="btn" id="themeBtn">تغییر تم</button>
+      <button class="btn danger" id="logoutBtn">خروج</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="view active" id="dashboard">
+  <h1>مدیریت محتوا</h1>
+  <div class="subtitle">پنل مدیریت مجله سینمایی Hypna</div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>کل مقالات</small>
+      <strong id="totalCount">۰</strong>
+    </div>
+    <div class="stat">
+      <small>منتشرشده</small>
+      <strong id="publishedCount">۰</strong>
+    </div>
+    <div class="stat">
+      <small>پیش‌نویس‌ها</small>
+      <strong id="draftCount">۰</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>شروع سریع</h2>
+    <p class="subtitle">یک مقاله جدید بنویس و آن را منتشر کن.</p>
+    <button class="btn" id="goArticlesBtn">مشاهده مقالات</button>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <h2>آخرین مقالات</h2>
+    <div id="recentArticles"></div>
+  </div>
+</section>
+
+<section class="view" id="articles">
+  <h1>مقالات</h1>
+  <div class="subtitle">مدیریت تمام مقالات و پیش‌نویس‌ها</div>
+
+  <div class="toolbar">
+    <input id="searchInput"
+      placeholder="جست‌وجوی مقاله..."
+      style="flex:1;min-width:180px">
+
+    <select id="filterInput" style="max-width:160px">
+      <option value="all">همه مقالات</option>
+      <option value="published">منتشرشده</option>
+      <option value="draft">پیش‌نویس‌ها</option>
+    </select>
+  </div>
+
+  <div class="article-list" id="articleList"></div>
+</section>
+
+<section class="view" id="editor">
+  <h1 id="editorHeading">مقاله جدید</h1>
+  <div class="subtitle">اطلاعات مقاله و محتوای آن را وارد کن.</div>
+
+  <div class="panel">
+    <div class="field">
+      <label for="titleInput">عنوان مقاله</label>
+      <input id="titleInput" placeholder="عنوان مقاله">
+    </div>
+
+    <div class="field">
+      <label for="typeInput">دسته‌بندی</label>
+      <select id="typeInput">
+        <option value="review">نقد</option>
+        <option value="analysis">تحلیل</option>
+        <option value="intro">معرفی</option>
+        <option value="news">خبر</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="imageInput">آدرس تصویر شاخص (اختیاری)</label>
+      <input id="imageInput"
+        placeholder="https://example.com/image.jpg">
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h2>ارزیابی مقاله</h2>
+    <div class="subtitle">هر نکته را در یک خط جداگانه بنویس.</div>
+
+    <div class="editor-grid">
+      <div class="field">
+        <label for="positivesInput">نکات مثبت</label>
+        <textarea id="positivesInput"
+          placeholder="هر نکته در یک خط"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="negativesInput">نکات منفی</label>
+        <textarea id="negativesInput"
+          placeholder="هر نکته در یک خط"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h2>محتوای مقاله</h2>
+    <div class="subtitle">مقاله را با بلوک‌های مختلف بساز.</div>
+
+    <div class="toolbar">
+      <button class="btn" data-add="heading">+ تیتر</button>
+      <button class="btn" data-add="text">+ متن</button>
+      <button class="btn" data-add="quote">+ نقل‌قول</button>
+      <button class="btn" data-add="image">+ تصویر</button>
+      <button class="btn" data-add="score">+ امتیاز منتقد</button>
+    </div>
+
+    <div id="blocksContainer"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="publishBtn">انتشار مقاله</button>
+    <button class="btn" id="draftBtn">ذخیره پیش‌نویس</button>
+    <button class="btn" id="previewBtn">پیش‌نمایش</button>
+    <button class="btn" id="cancelBtn">بازگشت</button>
+  </div>
+
+  <div id="previewContainer"></div>
+</section>
+
+<section class="view" id="settings">
+  <h1>تنظیمات</h1>
+  <div class="subtitle">مدیریت داده‌های پنل</div>
+
+  <div class="panel">
+    <h2>پشتیبان‌گیری</h2>
+    <p class="subtitle">
+      از مقالات موجود در دیتابیس خروجی JSON بگیر
+      یا نسخه پشتیبان را بازیابی کن.
+    </p>
+
+    <div class="actions">
+      <button class="btn primary" id="exportBtn">
+        دریافت فایل پشتیبان
+      </button>
+      <button class="btn" id="importBtn">
+        بازیابی فایل پشتیبان
+      </button>
+      <input type="file" id="importFile"
+        accept=".json,application/json" hidden>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <h2>وضعیت اتصال</h2>
+    <p id="connectionStatus" class="subtitle">
+      در انتظار بررسی...
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>HYPNA — سینما، فراتر از تماشا.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+/* تنظیمات Supabase */
+
+const SUPABASE_URL = "https://kzrgcvksvlgjhrzxefyy.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ekObfh54tmygx6lQFYFSLQ_7wFAAzO4";
+const ADMIN_UID = "92c65d73-903a-4c89-9763-2aafb8872eb0";
+
+/* متغیرهای اصلی */
+
+const $ = id => document.getElementById(id);
+
+let db = null;
+let articles = [];
+let currentId = null;
+let blocks = [];
+let isSaving = false;
+
+/* ابزارهای عمومی */
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[char]));
+}
+
+function linesToArray(value){
+  return String(value ?? "")
+    .split(/\r?\n/)
+    .map(x=>x.trim())
+    .filter(Boolean);
+}
+
+function pointsToText(value){
+  if(Array.isArray(value)) return value.join("\n");
+  if(typeof value==="string") return value;
+  return "";
+}
+
+function makeId(){
+  return "article_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+}
+
+function today(){
+  return new Date().toLocaleDateString("fa-IR");
+}
+
+function categoryName(type){
+  return ({
+    review:"نقد",
+    analysis:"تحلیل",
+    intro:"معرفی",
+    news:"خبر"
+  })[type] || "مقاله";
+}
+
+function toPersianNumber(value){
+  return String(value).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+}
+
+function safeImageURL(value){
+  try{
+    const url = new URL(String(value || ""));
+    return url.protocol === "https:" ? url.href : "";
+  }catch(error){
+    return "";
+  }
+}
+
+function setLoginMessage(message){
+  $("loginMessage").textContent = message || "";
+}
+
+/* نمایش پنل */
+
+function showLogin(message=""){
+  $("loginPanel").style.display = "block";
+  $("appShell").style.display = "none";
+  setLoginMessage(message);
+}
+
+function showApp(){
+  $("loginPanel").style.display = "none";
+  $("appShell").style.display = "block";
+}
+
+/* ارتباط با دیتابیس */
+
+async function loadArticles(){
+  $("connectionStatus").textContent = "در حال دریافت اطلاعات...";
+
+  const {data,error} = await db
+    .from("articles")
+    .select("id,data");
+
+  if(error){
+    console.error(error);
+    $("connectionStatus").textContent =
+      "خطا در دریافت مقالات: "+error.message;
+    alert("بارگذاری مقالات ناموفق بود: "+error.message);
+    return false;
+  }
+
+  articles = (data || []).map(row=>({
+    ...((row.data && typeof row.data==="object") ? row.data : {}),
+    id:String(row.id)
+  }));
+
+  $("connectionStatus").textContent =
+    "اتصال به Supabase برقرار است.";
+
+  return true;
+}
+
+async function saveToDatabase(article){
+  const {error} = await db
+    .from("articles")
+    .upsert(
+      {
+        id:String(article.id),
+        data:article
+      },
+      {onConflict:"id"}
+    );
+
+  if(error){
+    console.error(error);
+    alert("ذخیره مقاله ناموفق بود: "+error.message);
+    return false;
+  }
+
+  return true;
+}
+
+async function deleteFromDatabase(id){
+  const {error} = await db
+    .from("articles")
+    .delete()
+    .eq("id",String(id));
+
+  if(error){
+    console.error(error);
+    alert("حذف مقاله ناموفق بود: "+error.message);
+    return false;
+  }
+
+  return true;
+}
+
+/* احراز هویت */
+
+async function verifySession(){
+  const {data,error} = await db.auth.getSession();
+
+  if(error) throw error;
+
+  const session = data?.session;
+
+  if(!session){
+    showLogin();
+    return false;
+  }
+
+  if(session.user.id !== ADMIN_UID){
+    await db.auth.signOut();
+    showLogin("این حساب اجازه ورود به پنل را ندارد.");
+    return false;
+  }
+
+  showApp();
+
+  const loaded = await loadArticles();
+
+  if(!loaded){
+    await db.auth.signOut();
+    showLogin("بارگذاری مقالات ناموفق بود. لطفاً دوباره وارد شو.");
+    return false;
+  }
+
+  renderDashboard();
+  renderLists();
+
+  return true;
+}
+
+async function loginAdmin(){
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
+
+  if(!email || !password){
+    setLoginMessage("ایمیل و رمز عبور را وارد کن.");
+    return;
+  }
+
+  if(!db){
+    setLoginMessage("اتصال به سرویس برقرار نیست.");
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  setLoginMessage("در حال ورود...");
+
+  try{
+    const {data,error} = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if(error) throw error;
+
+    if(!data?.user || data.user.id !== ADMIN_UID){
+      await db.auth.signOut();
+      throw new Error("این حساب مدیر مجاز نیست.");
+    }
+
+    showApp();
+
+    if(await loadArticles()){
+      renderDashboard();
+      renderLists();
+    }else{
+      await db.auth.signOut();
+      showLogin("بارگذاری مقالات ناموفق بود.");
+    }
+
+  }catch(error){
+    console.error("Login error:",error);
+    showLogin("خطای ورود: "+(error.message || "خطای ناشناخته"));
+  }finally{
+    $("loginBtn").disabled = false;
+  }
+}
+
+async function logoutAdmin(){
+  if(!confirm("از حساب مدیریت خارج می‌شوی؟")) return;
+
+  const {error} = await db.auth.signOut();
+
+  if(error){
+    alert("خروج با مشکل مواجه شد: "+error.message);
+    return;
+  }
+
+  articles = [];
+  resetEditor();
+  showLogin("از حساب مدیر خارج شدی.");
+}
+
+/* جابه‌جایی صفحات */
+
+function showView(name){
+  document.querySelectorAll(".view").forEach(v=>{
+    v.classList.toggle("active",v.id===name);
+  });
+
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.view===name);
+  });
+
+  if(name==="dashboard") renderDashboard();
+  if(name==="articles") renderLists();
+}
+
+/* کارت مقاله */
+
+function articleCardHTML(article){
+  const status = article.status==="published"
+    ? '<span class="status published">منتشرشده</span>'
+    : '<span class="status draft">پیش‌نویس</span>';
+
+  return `
+    <div class="article-card">
+      <div>
+        <h3>${escapeHTML(article.title || "بدون عنوان")}</h3>
+        <p>${categoryName(article.type)} · ${status}</p>
+      </div>
+      <div class="actions">
+        <button class="btn"
+          data-action="edit"
+          data-id="${escapeHTML(article.id)}">ویرایش</button>
+        <button class="btn danger"
+          data-action="delete"
+          data-id="${escapeHTML(article.id)}">حذف</button>
+      </div>
+    </div>
+  `;
+}
+
+/* داشبورد */
+
+function renderDashboard(){
+  const published = articles.filter(
+    a=>a.status==="published"
+  ).length;
+
+  $("totalCount").textContent = toPersianNumber(articles.length);
+  $("publishedCount").textContent = toPersianNumber(published);
+  $("draftCount").textContent = toPersianNumber(
+    articles.length-published
+  );
+
+  const recent = [...articles]
+    .sort((a,b)=>(Number(b.updated)||0)-(Number(a.updated)||0))
+    .slice(0,5);
+
+  $("recentArticles").innerHTML = recent.length
+    ? recent.map(articleCardHTML).join("")
+    : '<div class="empty">هنوز مقاله‌ای ثبت نشده است.</div>';
+}
+
+/* فهرست مقالات */
+
+function renderLists(){
+  const search = $("searchInput").value.trim().toLowerCase();
+  const filter = $("filterInput").value;
+
+  const filtered = articles.filter(a=>
+    (a.title || "").toLowerCase().includes(search) &&
+    (
+      filter==="all" ||
+      (filter==="published" && a.status==="published") ||
+      (filter==="draft" && a.status!=="published")
+    )
+  );
+
+  $("articleList").innerHTML = filtered.length
+    ? filtered.map(articleCardHTML).join("")
+    : '<div class="empty">مقاله‌ای پیدا نشد.</div>';
+}
+
+/* بلوک‌های مقاله */
+
+function readEditorBlocks(){
+  return blocks.map((block,index)=>{
+    const content = $("blocksContainer").querySelector(
+      `[data-block-input="${index}"]`
+    )?.value ?? block.content ?? "";
+
+    return {
+      ...block,
+      type:block.type,
+      content:String(content).trim(),
+
+      ...(block.type==="image" ? {
+        caption:
+          $("blocksContainer").querySelector(
+            `[data-block-caption="${index}"]`
+          )?.value.trim() ?? block.caption ?? ""
+      } : {})
+    };
+  }).filter(block=>{
+    if(block.type==="score"){
+      const value = Number(block.content);
+      return block.content!=="" &&
+        Number.isFinite(value) &&
+        value>=0 &&
+        value<=10;
+    }
+    return true;
+  });
+}
+
+function renderBlocks(){
+  const container = $("blocksContainer");
+
+  if(!blocks.length){
+    container.innerHTML =
+      '<div class="empty">هنوز بلوکی اضافه نکرده‌ای.</div>';
+    return;
+  }
+
+  const names = {
+    heading:"تیتر",
+    text:"متن",
+    quote:"نقل‌قول",
+    image:"تصویر",
+    score:"امتیاز منتقد"
+  };
+
+  container.innerHTML = blocks.map((block,index)=>{
+    const placeholder =
+      block.type==="image" ? "آدرس تصویر" :
+      block.type==="heading" ? "عنوان تیتر" :
+      block.type==="quote" ? "متن نقل‌قول" :
+      "متن مقاله";
+
+    const captionField = block.type==="image"
+      ? `
+        <div class="field">
+          <label>توضیح زیر تصویر (اختیاری)</label>
+          <input type="text"
+            data-block-caption="${index}"
+            value="${escapeHTML(block.caption || "")}"
+            placeholder="مثلاً: نمایی از فیلم...">
+        </div>
+      `
+      : "";
+
+    let inputHTML = "";
+
+    if(block.type==="score"){
+      inputHTML = `
+        <div class="field">
+          <label>امتیاز از ۱۰</label>
+          <input
+            type="number"
+            min="0"
+            max="10"
+            step="0.5"
+            data-block-input="${index}"
+            value="${escapeHTML(block.content ?? "")}"
+            placeholder="مثلاً ۸.۵">
+        </div>
+      `;
+    }else if(block.type==="image"){
+      inputHTML = `
+        <div class="field">
+          <input type="url"
+            data-block-input="${index}"
+            value="${escapeHTML(block.content || "")}"
+            placeholder="${placeholder}">
+        </div>
+      `;
+    }else{
+      inputHTML = `
+        <div class="field">
+          <textarea
+            data-block-input="${index}"
+            placeholder="${placeholder}">${escapeHTML(block.content || "")}</textarea>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="editor-block">
+        <div class="block-head">
+          <strong>${names[block.type] || "بلوک"}</strong>
+
+          <div class="block-actions">
+            <button type="button"
+              data-block-action="up"
+              data-index="${index}"
+              ${index===0 ? "disabled" : ""}>↑</button>
+
+            <button type="button"
+              data-block-action="down"
+              data-index="${index}"
+              ${index===blocks.length-1 ? "disabled" : ""}>↓</button>
+
+            <button type="button"
+              data-block-action="delete"
+              data-index="${index}">حذف</button>
+          </div>
+        </div>
+
+        ${inputHTML}
+        ${captionField}
+      </div>
+    `;
+  }).join("");
+}
+
+/* افزودن و مدیریت بلوک‌ها */
+
+function addBlock(type){
+  blocks = readEditorBlocks();
+
+  if(type==="score" && blocks.some(block=>block.type==="score")){
+    alert("برای هر مقاله فقط یک بلوک امتیاز منتقد در نظر گرفته شده است.");
+    return;
+  }
+
+  blocks.push({
+    type,
+    content:"",
+    caption:""
+  });
+
+  renderBlocks();
+}
+
+function moveBlock(index,direction){
+  blocks = readEditorBlocks();
+
+  const target = index + direction;
+
+  if(target < 0 || target >= blocks.length) return;
+
+  [blocks[index],blocks[target]] =
+    [blocks[target],blocks[index]];
+
+  renderBlocks();
+}
+
+function removeBlock(index){
+  blocks = readEditorBlocks();
+  blocks.splice(index,1);
+  renderBlocks();
+}
+
+/* اطلاعات فرم مقاله */
+
+function readArticleForm(status){
+  const oldArticle = articles.find(
+    a=>String(a.id)===String(currentId)
+  );
+
+  return {
+    id:currentId || makeId(),
+
+    title:$("titleInput").value.trim(),
+
+    type:$("typeInput").value,
+
+    image:$("imageInput").value.trim(),
+
+    positives:linesToArray(
+      $("positivesInput").value
+    ),
+
+    negatives:linesToArray(
+      $("negativesInput").value
+    ),
+
+    blocks:readEditorBlocks(),
+
+    status,
+
+    author:oldArticle?.author || "مدیر",
+
+    date:oldArticle?.date || today(),
+
+    updated:Date.now()
+  };
+}
+
+/* ذخیره مقاله */
+
+async function saveArticle(status){
+  if(isSaving) return;
+
+  const title = $("titleInput").value.trim();
+
+  if(!title){
+    alert("لطفاً عنوان مقاله را وارد کن.");
+    $("titleInput").focus();
+    return;
+  }
+
+  isSaving = true;
+
+  const publishBtn = $("publishBtn");
+  const draftBtn = $("draftBtn");
+
+  const oldPublishText = publishBtn.textContent;
+  const oldDraftText = draftBtn.textContent;
+
+  publishBtn.disabled = true;
+  draftBtn.disabled = true;
+
+  publishBtn.textContent = "در حال ذخیره...";
+  draftBtn.textContent = "در حال ذخیره...";
+
+  try{
+    const article = readArticleForm(status);
+
+    const success = await saveToDatabase(article);
+
+    if(!success) return;
+
+    const index = articles.findIndex(
+      a=>String(a.id)===String(article.id)
+    );
+
+    if(index>=0){
+      articles[index] = article;
+    }else{
+      articles.unshift(article);
+    }
+
+    currentId = String(article.id);
+
+    $("editorHeading").textContent = "ویرایش مقاله";
+
+    renderDashboard();
+    renderLists();
+
+    alert(
+      status==="published"
+        ? "مقاله با موفقیت منتشر شد."
+        : "پیش‌نویس با موفقیت ذخیره شد."
+    );
+
+  }catch(error){
+    console.error("Save error:",error);
+    alert("خطا در ذخیره مقاله: "+error.message);
+
+  }finally{
+    isSaving = false;
+
+    publishBtn.disabled = false;
+    draftBtn.disabled = false;
+
+    publishBtn.textContent = oldPublishText;
+    draftBtn.textContent = oldDraftText;
+  }
+}
+
+/* پیش‌نمایش مقاله */
+
+function renderPreview(article){
+  const container = $("previewContainer");
+
+  const imageURL = safeImageURL(article.image);
+
+  const blocksHTML = (article.blocks || []).map(block=>{
+    const content = escapeHTML(block.content || "");
+
+    if(block.type==="heading"){
+      return `<h2>${content}</h2>`;
+    }
+
+    if(block.type==="text"){
+      return `<p>${content.replace(/\n/g,"<br>")}</p>`;
+    }
+
+    if(block.type==="quote"){
+      return `<blockquote>${content.replace(/\n/g,"<br>")}</blockquote>`;
+    }
+
+    if(block.type==="image"){
+      const url = safeImageURL(block.content);
+
+      if(!url) return "";
+
+      return `
+        <figure>
+          <img src="${escapeHTML(url)}" alt="">
+          ${
+            block.caption
+              ? `<figcaption>${escapeHTML(block.caption)}</figcaption>`
+              : ""
+          }
+        </figure>
+      `;
+    }
+
+    if(block.type==="score"){
+      const value = Number(block.content);
+
+      if(
+        block.content==="" ||
+        !Number.isFinite(value) ||
+        value<0 ||
+        value>10
+      ) return "";
+
+      return `
+        <div class="preview-score">
+          <span>امتیاز منتقد</span>
+          <strong>${escapeHTML(block.content)} / ۱۰</strong>
+        </div>
+      `;
+    }
+
+    return "";
+  }).join("");
+
+  const positives = Array.isArray(article.positives)
+    ? article.positives
+    : [];
+
+  const negatives = Array.isArray(article.negatives)
+    ? article.negatives
+    : [];
+
+  const positiveHTML = positives.length
+    ? `
+      <div class="preview-points preview-positive">
+        <h3>نکات مثبت</h3>
+        <ul>
+          ${positives.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}
+        </ul>
+      </div>
+    `
+    : "";
+
+  const negativeHTML = negatives.length
+    ? `
+      <div class="preview-points preview-negative">
+        <h3>نکات منفی</h3>
+        <ul>
+          ${negatives.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}
+        </ul>
+      </div>
+    `
+    : "";
+
+  container.innerHTML = `
+    <div class="preview">
+      <h2>${escapeHTML(article.title)}</h2>
+
+      <p class="subtitle">
+        ${categoryName(article.type)}
+      </p>
+
+      ${imageURL
+        ? `<img src="${escapeHTML(imageURL)}" alt="">`
+        : ""
+      }
+
+      ${blocksHTML}
+
+      ${positiveHTML}
+      ${negativeHTML}
+    </div>
+  `;
+}
+
+function previewArticle(){
+  const article = readArticleForm("draft");
+
+  renderPreview(article);
+
+  $("previewContainer").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+/* پاک‌سازی و آماده‌سازی ویرایشگر */
+
+function resetEditor(){
+  currentId = null;
+  blocks = [];
+
+  $("editorHeading").textContent = "مقاله جدید";
+
+  $("titleInput").value = "";
+  $("typeInput").value = "review";
+  $("imageInput").value = "";
+
+  $("positivesInput").value = "";
+  $("negativesInput").value = "";
+
+  $("previewContainer").innerHTML = "";
+
+  renderBlocks();
+}
+
+/* ویرایش مقاله */
+
+function editArticle(id){
+  const article = articles.find(
+    a=>String(a.id)===String(id)
+  );
+
+  if(!article) return;
+
+  currentId = String(article.id);
+
+  $("editorHeading").textContent = "ویرایش مقاله";
+
+  $("titleInput").value = article.title || "";
+
+  $("typeInput").value = article.type || "review";
+
+  $("imageInput").value = article.image || "";
+
+  $("positivesInput").value =
+    pointsToText(article.positives);
+
+  $("negativesInput").value =
+    pointsToText(article.negatives);
+
+  blocks = Array.isArray(article.blocks)
+    ? article.blocks.map(block=>({...block}))
+    : [];
+
+  /* انتقال امتیاز قدیمی به بلوک جدید */
+  const hasScoreBlock = blocks.some(
+    block=>block.type==="score"
+  );
+
+  const oldScore = Number(article.score);
+
+  if(
+    !hasScoreBlock &&
+    article.score!==null &&
+    article.score!==undefined &&
+    String(article.score).trim()!=="" &&
+    Number.isFinite(oldScore) &&
+    oldScore>0 &&
+    oldScore<=10
+  ){
+    blocks.push({
+      type:"score",
+      content:String(article.score),
+      caption:""
+    });
+  }
+
+  $("previewContainer").innerHTML = "";
+
+  renderBlocks();
+  showView("editor");
+}
+
+/* حذف مقاله */
+
+async function deleteArticle(id){
+  const article = articles.find(
+    a=>String(a.id)===String(id)
+  );
+
+  if(!article) return;
+
+  if(!confirm(
+    `مقاله «${article.title || "بدون عنوان"}» حذف شود؟`
+  )) return;
+
+  const success = await deleteFromDatabase(id);
+
+  if(!success) return;
+
+  articles = articles.filter(
+    a=>String(a.id)!==String(id)
+  );
+
+  if(String(currentId)===String(id)){
+    resetEditor();
+  }
+
+  renderDashboard();
+  renderLists();
+
+  alert("مقاله حذف شد.");
+}
+
+/* لغو و بازگشت */
+
+function cancelEditor(){
+  resetEditor();
+  showView("dashboard");
+}
+
+/* خروجی گرفتن از مقالات */
+
+function exportArticles(){
+  const backup = {
+    version:1,
+    exportedAt:new Date().toISOString(),
+    articles
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "hypna-backup.json";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+/* بازیابی نسخه پشتیبان */
+
+function importArticles(){
+  $("importFile").click();
+}
+
+async function handleImport(event){
+  const file = event.target.files?.[0];
+
+  if(!file) return;
+
+  try{
+    const content = await file.text();
+    const backup = JSON.parse(content);
+
+    const imported = Array.isArray(backup)
+      ? backup
+      : backup.articles;
+
+    if(!Array.isArray(imported)){
+      throw new Error("ساختار فایل پشتیبان معتبر نیست.");
+    }
+
+    const validArticles = imported.every(article =>
+      article &&
+      typeof article === "object" &&
+      !Array.isArray(article) &&
+      typeof article.id === "string" &&
+      article.id.trim() !== "" &&
+      typeof article.title === "string" &&
+      ["published","draft"].includes(article.status) &&
+      Array.isArray(article.blocks || [])
+    );
+
+    if(!validArticles){
+      throw new Error(
+        "فایل پشتیبان دارای مقاله یا اطلاعات نامعتبر است."
+      );
+    }
+
+    if(!confirm(
+      `تعداد ${imported.length} مقاله وارد شود؟`
+    )) return;
+
+    for(const article of imported){
+      const success = await saveToDatabase(article);
+
+      if(!success){
+        throw new Error(
+          "ذخیره یکی از مقالات ناموفق بود. ممکن است بخشی از اطلاعات وارد شده باشد."
+        );
+      }
+    }
+
+    await loadArticles();
+
+    renderDashboard();
+    renderLists();
+
+    alert("بازیابی اطلاعات با موفقیت انجام شد.");
+
+  }catch(error){
+    console.error("Import error:",error);
+    alert("خطا در بازیابی: "+error.message);
+
+  }finally{
+    event.target.value = "";
+  }
+}
+
+/* اتصال رویدادهای دکمه‌ها */
+
+$("loginBtn").addEventListener(
+  "click",
+  loginAdmin
+);
+
+$("loginPassword").addEventListener(
+  "keydown",
+  event=>{
+    if(event.key==="Enter") loginAdmin();
+  }
+);
+
+$("logoutBtn").addEventListener(
+  "click",
+  logoutAdmin
+);
+
+$("themeBtn").addEventListener(
+  "click",
+  ()=>{
+    document.body.classList.toggle("light");
+  }
+);
+
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    showView(button.dataset.view);
+  });
+});
+
+$("goArticlesBtn").addEventListener(
+  "click",
+  ()=>showView("articles")
+);
+
+$("searchInput").addEventListener(
+  "input",
+  renderLists
+);
+
+$("filterInput").addEventListener(
+  "change",
+  renderLists
+);
+
+document.querySelectorAll("[data-add]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    addBlock(button.dataset.add);
+  });
+});
+
+$("blocksContainer").addEventListener(
+  "click",
+  event=>{
+    const button = event.target.closest(
+      "[data-block-action]"
+    );
+
+    if(!button) return;
+
+    const index = Number(button.dataset.index);
+    const action = button.dataset.blockAction;
+
+    if(action==="up"){
+      moveBlock(index,-1);
+    }
+
+    if(action==="down"){
+      moveBlock(index,1);
+    }
+
+    if(action==="delete"){
+      removeBlock(index);
+    }
+  }
+);
+
+/* عملکرد دکمه‌های ویرایش و حذف مقالات */
+
+document.addEventListener("click",event=>{
+  const button = event.target.closest("[data-action]");
+
+  if(!button) return;
+
+  const action = button.dataset.action;
+  const id = button.dataset.id;
+
+  if(!id) return;
+
+  if(action==="edit"){
+    editArticle(id);
+  }
+
+  if(action==="delete"){
+    deleteArticle(id);
+  }
+});
+
+$("publishBtn").addEventListener(
+  "click",
+  ()=>saveArticle("published")
+);
+
+$("draftBtn").addEventListener(
+  "click",
+  ()=>saveArticle("draft")
+);
+
+$("previewBtn").addEventListener(
+  "click",
+  previewArticle
+);
+
+$("cancelBtn").addEventListener(
+  "click",
+  cancelEditor
+);
+
+$("exportBtn").addEventListener(
+  "click",
+  exportArticles
+);
+
+$("importBtn").addEventListener(
+  "click",
+  importArticles
+);
+
+$("importFile").addEventListener(
+  "change",
+  handleImport
+);
+
+/* راه‌اندازی اولیه */
+
+try{
+  if(!window.supabase){
+    throw new Error(
+      "کتابخانه Supabase بارگذاری نشده است."
+    );
+  }
+
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  verifySession().catch(error=>{
+    console.error("Session error:",error);
+    showLogin("خطا در بررسی ورود: "+error.message);
+  });
+
+}catch(error){
+  console.error("Initialization error:",error);
+  showLogin("خطا در راه‌اندازی پنل: "+error.message);
+}
+</script>
+
+</body>
+</html>
